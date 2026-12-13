@@ -783,6 +783,8 @@ function showExpressiveSupport() {
   const question = expressiveQuestions[expressiveIndex];
   if (!question || expressiveAnswered) return;
   expressiveSupportShown = true;
+  // A revealed support cannot be scored as an independent response.
+  document.getElementById('e-outcomes').children[0].disabled = true;
   const support = document.getElementById('e-support');
   support.replaceChildren();
   const note = document.createElement('p');
@@ -811,7 +813,8 @@ function recordExpressiveOutcome(outcome) {
   const valid = ['independent', 'cue', 'model', 'practice'];
   if (activeTab !== 'expressive' || expressiveAnswered || !valid.includes(outcome) || !expressiveQuestions[expressiveIndex]) return;
   expressiveAnswered = true;
-  expressiveCounts[outcome]++;
+  const recorded = expressiveSupportShown && outcome === 'independent' ? 'cue' : outcome;
+  expressiveCounts[recorded]++;
   Array.from(document.getElementById('e-outcomes').children).forEach(button => { button.disabled = true; });
   document.getElementById('e-support-btn').disabled = true;
   const feedback = document.getElementById('e-feedback');

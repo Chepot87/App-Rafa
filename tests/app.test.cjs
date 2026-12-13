@@ -31,6 +31,7 @@ function setup() {
   }
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const ids = Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m => [m[1], new Element()]));
+  for (let i = 0; i < 4; i++) ids['e-outcomes'].appendChild(new Element());
   const nav = Array.from({ length: 7 }, () => new Element());
   const listeners = {};
   const document = {
@@ -131,7 +132,7 @@ test('local HTML asset references resolve after the folder move', () => {
   const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1]).filter(ref => !/^https?:/.test(ref));
   for (const ref of refs) assert.ok(fs.existsSync(path.join(root, ref.split(/[?#]/)[0])), ref);
   assert.ok(html.indexOf('js/data.js') < html.indexOf('js/app.js'));
-  assert.ok(refs.filter(ref=>/^(js|css)\//.test(ref)).every(ref=>ref.endsWith('?v=actions-1'))); 
+  assert.ok(refs.filter(ref=>/^(js|css)\//.test(ref)).every(ref=>ref.endsWith('?v=qa-20261213-1')));
 });
 
 test('images fall back on failure; stale image errors cannot overwrite the next word', () => {
@@ -355,4 +356,21 @@ test('actions guard scoring and navigation, track revealed support, resume and r
  assert.equal(run('actionState.questions.length'),3);
  assert.equal(run('actionState.questions.every(s=>s[0]==="read")'),true);
  run('recordActionOutcome(7)');assert.equal(run('actionState.answered'),false);
+});
+
+test('expressive support prevents independent scoring and resets on the next opportunity', () => {
+  const {run, ids}=setup();
+  for (const level of ['name','describe','compare']) {
+    run("showTab('expressive'); startExpressive("+JSON.stringify(level)+")");
+    run('showExpressiveSupport()');
+    assert.equal(ids['e-outcomes'].children[0].disabled,true);
+    run("recordExpressiveOutcome('independent'); recordExpressiveOutcome('model')");
+    assert.equal(run('expressiveCounts.independent'),0);
+    assert.equal(run('expressiveCounts.cue'),1);
+    assert.equal(run('expressiveCounts.model'),0);
+    run('nextExpressiveQuestion()');
+    assert.equal(ids['e-outcomes'].children[0].disabled,false);
+    run("recordExpressiveOutcome('independent')");
+    assert.equal(run('expressiveCounts.independent'),1);
+  }
 });

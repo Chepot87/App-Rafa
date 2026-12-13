@@ -35,3 +35,10 @@
 La política de seguridad del navegador de esta sesión bloqueó la apertura de la URL local `file:` durante la inspección inicial. No se intentó eludir ese bloqueo. Las pruebas automatizadas usan un DOM simulado: la validación visual y táctil en dispositivos reales sigue pendiente. No considerar esta revisión una certificación de compatibilidad móvil ni una versión ya publicada.
 
 Se generó una ilustración para Cabeza. No se han añadido cuentas, guardado datos de pacientes ni creado servicios backend. La persistencia entre recargas queda fuera de esta revisión.
+
+## Seguimiento QA 2026-12-13
+
+- Se corrigió el registro independiente tras revelar apoyo en Describe y compara, con regresión automatizada.
+- Se prepararon versiones reducidas de los recursos de pantalla; los originales se conservan.
+- Las notas de la revisión V2 anterior son históricas. La aplicación se encuentra publicada en GitHub Pages.
+- Pendiente: validación clínica ES/EN/PT, aprobación de niveles y estímulos, decisión sobre persistencia (sin introducir datos de pacientes), pruebas de accesibilidad integral y dispositivos reales.

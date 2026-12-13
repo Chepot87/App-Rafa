@@ -79,7 +79,7 @@ const categories = [
     name: "Cuerpo",
     emoji: "🧍",
     items: [
-      { id: "cuerpo-cabeza", word: "Cabeza", emoji: "🙂", image: "img/categories/cuerpo/cabeza.png" },
+      { id: "cuerpo-cabeza", word: "Cabeza", emoji: "🙂", image: "img/categories/cuerpo/cabeza-display.png" },
       { id: "cuerpo-ojos", word: "Ojos", emoji: "👀", image: null },
       { id: "cuerpo-nariz", word: "Nariz", emoji: "👃", image: null },
       { id: "cuerpo-boca", word: "Boca", emoji: "👄", image: null },
