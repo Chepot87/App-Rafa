@@ -42,3 +42,7 @@ Se generó una ilustración para Cabeza. No se han añadido cuentas, guardado da
 - Se prepararon versiones reducidas de los recursos de pantalla; los originales se conservan.
 - Las notas de la revisión V2 anterior son históricas. La aplicación se encuentra publicada en GitHub Pages.
 - Pendiente: validación clínica ES/EN/PT, aprobación de niveles y estímulos, decisión sobre persistencia (sin introducir datos de pacientes), pruebas de accesibilidad integral y dispositivos reales.
+
+## Seguimiento QA 2026-12-14
+
+QA-001 mantiene la clasificación provisional cue hasta aprobación clínica; QA-006 conserva originales, incluido logo2.png sin referencias activas; QA-007 actualiza documentación. Se añaden etiquetas de accesibilidad, aviso de reinicio, controles táctiles y paridad de traducciones. La revisión de las descripciones de escenas de Acciones queda pendiente de Rafa.

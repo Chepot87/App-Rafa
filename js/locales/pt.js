@@ -102,6 +102,7 @@ const ptLocale = {
     "Idioma":"Idioma"
   },
   messages: {
+    supportNotIndependent: "Foi mostrado apoio; escolha uma opção com apoio ou de prática.",
     wordCount:"{count} palavras", flashSubtitle:"Observe, nomeie e repita",
     finish:"Concluir", next:"Próximo →", seeResult:"Ver resultado",
     quizQuestion:"Qual NÃO pertence?",

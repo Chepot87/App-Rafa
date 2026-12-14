@@ -89,7 +89,7 @@ function setActiveNav(tab) {
   }
 }
 
-function showTab(tab) {
+function showTab(tab, moveFocus = true) {
   if (!document.getElementById(`screen-${tab}`)) return;
   activeTab = tab;
   document.querySelectorAll(".screen").forEach((screen) => {
@@ -114,7 +114,7 @@ function showTab(tab) {
   if (tab === "match" && matchQuestions.length === 0) {
     buildMatch();
   }
-  focusElement(target.querySelector('h2'));
+  if (moveFocus) focusElement(target.querySelector('h2'));
 }
 
 function goHome() {
@@ -756,7 +756,10 @@ function renderExpressiveQuestion() {
   const supportButton = document.getElementById('e-support-btn');
   supportButton.style.display = 'inline-flex';
   supportButton.disabled = false;
+  supportButton.setAttribute('aria-expanded', 'false');
+  document.getElementById('e-support-notice').hidden = true;
   Array.from(document.getElementById('e-outcomes').children).forEach(button => { button.disabled = false; });
+  document.getElementById('e-independent').disabled = false;
 
   const stage = document.getElementById('e-stage');
   stage.replaceChildren();
@@ -784,7 +787,11 @@ function showExpressiveSupport() {
   if (!question || expressiveAnswered) return;
   expressiveSupportShown = true;
   // A revealed support cannot be scored as an independent response.
-  document.getElementById('e-outcomes').children[0].disabled = true;
+  document.getElementById('e-independent').disabled = true;
+  const notice = document.getElementById('e-support-notice');
+  notice.textContent = tf('supportNotIndependent');
+  notice.hidden = false;
+  document.getElementById('e-support-btn').setAttribute('aria-expanded', 'true');
   const support = document.getElementById('e-support');
   support.replaceChildren();
   const note = document.createElement('p');

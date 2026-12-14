@@ -31,7 +31,8 @@ function setup() {
   }
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const ids = Object.fromEntries([...html.matchAll(/id="([^"]+)"/g)].map(m => [m[1], new Element()]));
-  for (let i = 0; i < 4; i++) ids['e-outcomes'].appendChild(new Element());
+  ids['e-outcomes'].appendChild(ids['e-independent']);
+  for (let i = 1; i < 4; i++) ids['e-outcomes'].appendChild(new Element());
   const nav = Array.from({ length: 7 }, () => new Element());
   const listeners = {};
   const document = {
@@ -132,7 +133,7 @@ test('local HTML asset references resolve after the folder move', () => {
   const refs = [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m => m[1]).filter(ref => !/^https?:/.test(ref));
   for (const ref of refs) assert.ok(fs.existsSync(path.join(root, ref.split(/[?#]/)[0])), ref);
   assert.ok(html.indexOf('js/data.js') < html.indexOf('js/app.js'));
-  assert.ok(refs.filter(ref=>/^(js|css)\//.test(ref)).every(ref=>ref.endsWith('?v=qa-20261213-1')));
+  assert.ok(refs.filter(ref=>/^(js|css)\//.test(ref)).every(ref=>ref.endsWith('?v=qa-20261214-1')));
 });
 
 test('images fall back on failure; stale image errors cannot overwrite the next word', () => {
@@ -373,4 +374,20 @@ test('expressive support prevents independent scoring and resets on the next opp
     run("recordExpressiveOutcome('independent')");
     assert.equal(run('expressiveCounts.independent'),1);
   }
+});
+
+test('localization dictionaries preserve UI and message key parity; accessibility labels update', () => {
+ const {run,ids}=setup();
+ assert.equal(run("JSON.stringify(Object.keys(enLocale.ui).sort()) === JSON.stringify(Object.keys(ptLocale.ui).sort())"),true);
+ assert.equal(run("['en','pt'].every(l=>JSON.stringify(Object.keys(l==='en'?enLocale.messages:ptLocale.messages).sort())===JSON.stringify(Object.keys(spanishMessages).sort()))"),true);
+ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ for(const [,key] of html.matchAll(/data-i18n="([^"]+)"/g)) {
+   assert.equal(run("Object.hasOwn(enLocale.ui,"+JSON.stringify(key)+") && Object.hasOwn(ptLocale.ui,"+JSON.stringify(key)+")"),true,key);
+ }
+ for(const lang of ['es','en','pt']) {
+   run("setLanguage("+JSON.stringify(lang)+", true)");
+   assert.equal(ids['main-nav'].getAttribute('aria-label'),run("accessibleLabels["+JSON.stringify(lang)+"][0]"));
+   assert.equal(ids['brand-logo'].getAttribute('alt'),run("accessibleLabels["+JSON.stringify(lang)+"][3]"));
+   assert.equal(ids['language-reset-status'].textContent,run("accessibleLabels["+JSON.stringify(lang)+"][4]"));
+ }
 });

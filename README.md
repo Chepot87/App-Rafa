@@ -1,6 +1,6 @@
 # App Rafa
 
-Aplicación web en español para practicar categorías semánticas y vocabulario con acompañamiento de un adulto. HTML, CSS y JavaScript, sin compilación ni backend.
+Aplicación web en español, inglés y portugués brasileño para practicar categorías semánticas y vocabulario con acompañamiento de un adulto. HTML, CSS y JavaScript, sin compilación ni backend.
 
 ## Uso local
 
@@ -21,8 +21,16 @@ index.html
 css/style.css
 js/data.js
 js/app.js
-img/branding/logo.png
+img/branding/logo-display.webp
+js/actions.js
+js/i18n.js
+js/locales/en.js
+js/locales/pt.js
+img/categories/
+img/actions/
 docs/project-notes.md
+docs/actions-activity.md
+docs/cabeza-image.md
 tests/app.test.cjs
 ```
 
@@ -62,7 +70,7 @@ Las traducciones son un punto de partida lingüístico y deben revisarse con un 
 
 ## Lugares
 
-Categoría con parque, cine, playa, río, hospital, escuela, aeropuerto y restaurante. Disponible en tarjetas, quiz, empareja e instrucciones. Contiene tres perfiles para describir y una comparación parque/playa en español, inglés y portugués brasileño. Se utilizan emojis y etiquetas accesibles sin recursos externos. Los pares de categorías ambiguos Lugares/Naturaleza y Lugares/Escuela se excluyen como distractores del quiz.
+Categoría con parque, cine, playa, río, hospital, escuela, aeropuerto y restaurante. Disponible en tarjetas, quiz, empareja e instrucciones. Contiene tres perfiles para describir y una comparación parque/playa en español, inglés y portugués brasileño. Se utilizan emojis, etiquetas accesibles y tres ilustraciones WebP locales. Los pares de categorías ambiguos Lugares/Naturaleza y Lugares/Escuela se excluyen como distractores del quiz.
 
 ## ¿Quién hace qué?
 
@@ -73,3 +81,10 @@ El contenido, las escenas vectoriales locales y el comportamiento se mantienen e
 ## Revisión QA 2026-12-13
 
 Los recursos de pantalla optimizados conservan sus originales en el repositorio. El progreso de sesión sigue siendo temporal; no se introdujo almacenamiento de datos de pacientes. Los niveles nuevos, las traducciones clínicas y la sustitución de emojis requieren revisión profesional.
+
+### Seguimiento QA (2026-12-14)
+
+- QA-001: al mostrar apoyo se bloquea la respuesta independiente; si se invoca por código, el registro provisional pasa a pista (cue), pendiente de confirmación de Rafa.
+- QA-006: copias de pantalla reducidas, originales conservados.
+- QA-007: documentación actualizada.
+- Etiquetas de accesibilidad ES/EN/PT y aviso de reinicio de idioma; pruebas de paridad.
