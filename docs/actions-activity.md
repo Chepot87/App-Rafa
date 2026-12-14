@@ -19,7 +19,7 @@ Contenido y traducciones pendientes de revisión profesional por la terapeuta an
 
 ## Verificación de esta entrega
 
-Pruebas automatizadas: 16 casos, incluyendo los tres niveles y tres idiomas, existencia de ilustraciones, conteos, protección ante respuestas repetidas, navegación sin contestar, selección de escena, resumen y reinicio al cambiar de idioma. Se actualizaron dos supuestos antiguos del simulador: ahora existen 27 perfiles expresivos con Lugares, y el simulador no inicializa el texto HTML de una tarjeta no seleccionada.
+Pruebas automatizadas: 18 casos, incluyendo los tres niveles y tres idiomas, existencia de ilustraciones, conteos, protección ante respuestas repetidas, navegación sin contestar, selección de escena, resumen y reinicio al cambiar de idioma. Se actualizaron dos supuestos antiguos del simulador: ahora existen 27 perfiles expresivos con Lugares, y el simulador no inicializa el texto HTML de una tarjeta no seleccionada.
 
 Revisión en navegador: configuración en español, sesión completa de tres oportunidades en nivel 3, apoyo con modelo contabilizado correctamente, resumen y pantallas en inglés y portugués. Las pruebas con niños, revisión de terapeuta y dispositivos físicos siguen pendientes.
 Revisión visual adicional a 375 y 1280 píxeles: ilustración cargada y sin desbordamiento horizontal en la actividad.

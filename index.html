@@ -35,7 +35,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="css/style.css?v=actions-1" />
+  <link rel="stylesheet" href="css/style.css?v=qa-20261214-1" />
 </head>
 <body>
   <noscript data-i18n="Activa JavaScript para utilizar las actividades de App Rafa.">Activa JavaScript para utilizar las actividades de App Rafa.</noscript>
@@ -43,7 +43,7 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-icon">
-          <img src="img/branding/logo.png" width="1536" height="1024" alt="Logo Categorías Semánticas" />
+          <img src="img/branding/logo-display.webp" width="384" height="384" id="brand-logo" id="brand-logo" alt="Logo Categorías Semánticas" />
         </div>
 
         <div class="brand-copy">
@@ -53,16 +53,17 @@
       </div>
       <div class="locale-control">
         <label for="language-select" id="language-label">🌐 Idioma</label>
-        <select id="language-select" aria-labelledby="language-label" onchange="setLanguage(this.value)">
+        <select id="language-select" aria-labelledby="language-label" onchange="setLanguage(this.value, true)">
           <option value="es">🇵🇷 Español</option>
           <option value="en">🇺🇸 English</option>
           <option value="pt">🇧🇷 Português</option>
         </select>
         <small id="language-notice">Cambiar de idioma reinicia las actividades.</small>
+        <span id="language-reset-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
       </div>
     </header>
 
-    <nav class="main-nav" aria-label="Actividades">
+    <nav id="main-nav" class="main-nav" aria-label="Actividades">
       <button class="nav-btn active" aria-current="page" onclick="showTab('home')">
         <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10.8 12 3l9 7.8"/><path d="M5.5 9.5V21h13V9.5M9 21v-7h6v7"/></svg></span>
         <span data-i18n="Inicio">Inicio</span>
@@ -359,17 +360,18 @@
               <strong id="e-prompt"></strong>
             </div>
             <div id="e-stage" class="expressive-stage" aria-live="polite"></div>
-            <button id="e-support-btn" class="secondary-btn support-toggle" onclick="showExpressiveSupport()" data-i18n="💡 Mostrar apoyo">💡 Mostrar apoyo</button>
+            <button id="e-support-btn" aria-controls="e-support" aria-expanded="false" class="secondary-btn support-toggle" onclick="showExpressiveSupport()" data-i18n="💡 Mostrar apoyo">💡 Mostrar apoyo</button>
             <div id="e-support" class="expressive-support" style="display:none" role="status"></div>
             <div class="outcome-panel">
-              <p data-i18n="¿Cuánto apoyo necesitó?">¿Cuánto apoyo necesitó?</p>
-              <div id="e-outcomes" class="outcome-options">
-                <button onclick="recordExpressiveOutcome('independent')" data-i18n="🌟 Lo dijo solo">🌟 Lo dijo solo</button>
+              <p id="e-outcome-label" data-i18n="¿Cuánto apoyo necesitó?">¿Cuánto apoyo necesitó?</p>
+              <div id="e-outcomes" class="outcome-options" role="group" aria-labelledby="e-outcomes-label" role="group" aria-labelledby="e-outcome-label">
+                <button id="e-independent" aria-describedby="e-support-notice" onclick="recordExpressiveOutcome('independent')" data-i18n="🌟 Lo dijo solo">🌟 Lo dijo solo</button>
                 <button onclick="recordExpressiveOutcome('cue')" data-i18n="💡 Con una pista">💡 Con una pista</button>
                 <button onclick="recordExpressiveOutcome('model')" data-i18n="🗣️ Repitió el modelo">🗣️ Repitió el modelo</button>
                 <button onclick="recordExpressiveOutcome('practice')" data-i18n="🌱 Necesita más práctica">🌱 Necesita más práctica</button>
               </div>
             </div>
+            <p id="e-support-notice" class="support-notice" hidden></p>
             <div id="e-feedback" class="quiz-feedback" role="status" aria-atomic="true"></div>
             <div class="quiz-next-row">
               <button id="e-next" class="primary-btn" onclick="nextExpressiveQuestion()" style="display:none" data-i18n="Siguiente →">Siguiente →</button>
@@ -397,11 +399,11 @@
     </main>
   </div>
 
-  <script src="js/data.js?v=actions-1"></script>
-  <script src="js/locales/en.js?v=actions-1"></script>
-  <script src="js/locales/pt.js?v=actions-1"></script>
-  <script src="js/i18n.js?v=actions-1"></script>
-  <script src="js/actions.js?v=actions-1"></script>
-  <script src="js/app.js?v=actions-1"></script>
+  <script src="js/data.js?v=qa-20261214-1"></script>
+  <script src="js/locales/en.js?v=qa-20261214-1"></script>
+  <script src="js/locales/pt.js?v=qa-20261214-1"></script>
+  <script src="js/i18n.js?v=qa-20261214-1"></script>
+  <script src="js/actions.js?v=qa-20261214-1"></script>
+  <script src="js/app.js?v=qa-20261214-1"></script>
 </body>
 </html>

@@ -106,6 +106,7 @@ const enLocale = {
     "Idioma": "Language"
   },
   messages: {
+    supportNotIndependent: "Support was shown; choose a supported response or practice option.",
     wordCount: "{count} words", flashSubtitle: "Look, name, and repeat",
     finish: "Finish", next: "Next →", seeResult: "See results",
     quizQuestion: "Which one does NOT belong?",

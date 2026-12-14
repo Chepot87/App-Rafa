@@ -5,6 +5,7 @@ const originalRafa = {
   comparePairs: expressiveComparePairs.map(pair=>({...pair}))
 };
 const spanishMessages = {
+  "supportNotIndependent": "Se mostró apoyo; elige una opción de apoyo o práctica.",
   "wordCount": "{count} palabras",
   "flashSubtitle": "Observa, nombra y repite",
   "finish": "Finalizar",
@@ -78,6 +79,11 @@ function translateVocabulary(language) {
    Object.assign(pair,translated || source);
  });
 }
+const accessibleLabels = {
+ es: ['Actividades','Pasos completados','Imágenes para seguir la instrucción','Logo Categorías Semánticas','Idioma cambiado. Actividades reiniciadas.'],
+ en: ['Activities','Completed steps','Images for following directions','Semantic Categories logo','Language changed. Activities restarted.'],
+ pt: ['Atividades','Etapas concluídas','Imagens para seguir a instrução','Logotipo Categorias Semânticas','Idioma alterado. Atividades reiniciadas.']
+};
 function translatePage(language) {
  const catalog= language==='en' ? enLocale : language==='pt' ? ptLocale : null;
  const elements = document.querySelectorAll('[data-i18n]');
@@ -85,6 +91,8 @@ function translatePage(language) {
    const key=element.getAttribute('data-i18n');
    if(key) element.textContent = catalog?.ui[key] || key;
  });
+ const labels = accessibleLabels[language] || accessibleLabels.es;
+ ['main-nav','d-step-progress','d-options','brand-logo'].forEach((id,i)=>document.getElementById(id)?.setAttribute(i===3?'alt':'aria-label',labels[i]));
  document.documentElement.lang = language === 'pt' ? 'pt-BR' : language;
  document.title = (catalog?.ui['Categorías Semánticas'] || 'Categorías Semánticas') + ' · App Rafa';
  const control=document.getElementById('language-select');
@@ -94,7 +102,7 @@ function translatePage(language) {
  const notice=document.getElementById('language-notice');
  if(notice)notice.textContent=catalog?.ui['Cambiar de idioma reinicia las actividades.'] || 'Cambiar de idioma reinicia las actividades.';
 }
-function setLanguage(language) {
+function setLanguage(language, fromControl = false) {
  if(!['es','en','pt'].includes(language))language='es';
  currentLanguage=language;
  translateVocabulary(language);
@@ -117,7 +125,11 @@ function setLanguage(language) {
    if(setup)setup.style.display='block';
  }
  if(typeof buildHome==='function')buildHome();
- if(typeof showTab==='function')showTab('home');
+ if(typeof showTab==='function')showTab('home', !fromControl);
+ if(fromControl) {
+   const status=document.getElementById('language-reset-status');
+   if(status)status.textContent=accessibleLabels[language][4];
+ }
  try{ if(typeof localStorage!=='undefined')localStorage.setItem('rafa-language',language); }catch(_){}
 }
 function initializeLanguage(){
